@@ -1,0 +1,356 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Budi Agung & Travel — Paket Tour Eksklusif</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --accent:#0b3d91;     /* deep blue */
+            --gold:#f6c84c;
+            --soft:#f7f3ec;
+            --muted:#556270;
+            --card-radius:12px;
+            --max:1120px;
+        }
+
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0;
+            font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+            color:var(--muted);
+            background:linear-gradient(180deg,#ffffff,#fbfbff);
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+            line-height:1.5;
+        }
+
+        .container{max-width:var(--max);margin:0 auto;padding:28px}
+
+        /* Header */
+        header.site-header{
+            position:sticky;top:0;background:linear-gradient(90deg,var(--soft),#ffffff);
+            padding:14px 0;border-bottom:1px solid rgba(11,61,145,.06);backdrop-filter:saturate(120%);
+            z-index:40;
+        }
+        .nav-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+        .brand{
+            display:flex;align-items:center;gap:12px;
+            font-family:Merriweather, serif;font-weight:700;color:var(--accent);
+            font-size:20px;
+        }
+        .logo-mark{
+            width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#043a7b);
+            color:white;display:flex;align-items:center;justify-content:center;font-weight:700;
+            box-shadow:0 6px 18px rgba(3,37,83,.08)
+        }
+        nav.primary ul{list-style:none;margin:0;padding:0;display:flex;gap:18px;align-items:center}
+        nav.primary a{color:var(--accent);text-decoration:none;font-weight:600;opacity:.95}
+        .btn-primary{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+        .btn-ghost{background:transparent;border:1px solid rgba(11,61,145,.08);padding:8px 12px;border-radius:10px;color:var(--accent);text-decoration:none}
+
+        /* Hero */
+        .hero{
+            display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:48px 0;
+        }
+        .hero h1{font-family:Merriweather, serif;font-size:40px;margin:0;color:var(--accent)}
+        .hero p.lead{margin:12px 0 20px;color:#4b5563;max-width:62ch}
+        .hero .actions{display:flex;gap:12px}
+
+        .promo-card{
+            background:linear-gradient(180deg,#ffffff,#fbfbff);padding:20px;border-radius:var(--card-radius);
+            box-shadow:0 12px 30px rgba(3,37,83,.06);border:1px solid rgba(3,37,83,.04)
+        }
+        .promo-card .small{font-size:13px;color:#6b7280;margin-bottom:10px}
+        .package-thumb{height:140px;border-radius:10px;background-size:cover;background-position:center;margin-bottom:12px}
+
+        /* Packages */
+        .section{padding:48px 0;border-top:1px solid rgba(0,0,0,.03)}
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px}
+
+        .tour{
+            background:white;border-radius:12px;padding:16px;border:1px solid rgba(3,37,83,.04);
+            box-shadow:0 10px 24px rgba(3,37,83,.04);
+        }
+        .tour .img{height:160px;border-radius:10px;background-size:cover;background-position:center;margin-bottom:12px}
+        .tour h3{margin:0 0 8px;font-size:18px;color:var(--accent)}
+        .tour p{margin:0 0 12px;color:#6b7280;font-size:14px}
+        .tour .meta{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--accent)}
+
+        /* Testimonials */
+        .testimonials{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+        .quote{background:linear-gradient(180deg,#fff,#fcfcff);padding:16px;border-radius:12px;border:1px solid rgba(3,37,83,.03);flex:1;min-width:220px}
+
+        /* Gallery */
+        .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+        .gallery img{width:100%;height:140px;object-fit:cover;border-radius:10px;border:1px solid rgba(0,0,0,.04)}
+
+        /* Contact */
+        .contact{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px}
+        .card{background:white;padding:18px;border-radius:12px;border:1px solid rgba(3,37,83,.04)}
+        label{display:block;font-size:13px;margin-bottom:6px;color:#374151}
+        input,textarea,select{width:100%;padding:10px;border-radius:10px;border:1px solid #e6e9ef;margin-bottom:12px;font-size:14px}
+        button[type="submit"]{background:var(--accent);color:var(--gold);padding:10px 14px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+
+        footer{padding:28px 0;color:#6b7280;font-size:14px}
+        .footer-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+
+        @media (max-width:960px){
+            .hero{grid-template-columns:1fr;gap:18px;padding:36px 0}
+            .gallery{grid-template-columns:repeat(2,1fr)}
+            .contact{grid-template-columns:1fr}
+        }
+        @media (max-width:520px){
+            nav.primary ul{display:none}
+            .brand{font-size:18px}
+            .gallery img{height:120px}
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-row">
+            <div class="brand" aria-label="Daggen Tour & Travel">
+                <div class="img" style="background-image:url('https://www.equatorial.by/sites/default/files/shanghai-tower_02_1.jpg')"></div>
+                <img src="https://tse2.mm.bing.net/th/id/OIP.t5fjitwoIJq72M399QMH6AHaKc?pid=Api&P=0&h=180" alt="sincan">
+                <div>
+                    <div style="line-height:1">Daggen Tour & Travel</div>
+                    <div style="font-size:11px;color:var(--gold);font-weight:600">Paket tour eksklusif • Layanan personal</div>
+                </div>
+            </div>
+
+            <nav class="primary" aria-label="Main navigation">
+                <ul>
+                    <li><a href="#destinations">Destinasi</a></li>
+                    <li><a href="#packages">Paket</a></li>
+                    <li><a href="#testimonials">Testimoni</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </nav>
+
+            <div style="display:flex;gap:10px;align-items:center">
+                <a class="btn-ghost" href="#packages">Lihat Paket</a>
+                <a class="btn-primary" href="#contact">Pesan Sekarang</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container"></main>
+        <section class="hero" aria-label="Hero">
+            <div>
+                <h1>Jelajahi Dunia dengan Sentuhan Personal</h1>
+                <p class="lead">Daggen Tour & Travel menyusun paket tour eksklusif untuk pengalaman yang tenang, aman, dan tak terlupakan — mulai dari wisata budaya hingga petualangan mewah.</p>
+
+                <div class="actions">
+                    <a class="btn-primary" href="#packages">Paket Populer</a>
+                    <a class="btn-ghost" href="#destinations">Destinasi Unggulan</a>
+                </div>
+
+                <div style="margin-top:22px">
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"></div>
+                        <div style="background:#fff;padding:12px;border-radius:10px;border:1px solid rgba(3,37,83,.04);min-width:180px">
+                            <div style="font-size:12px;color:#6b7280">Durasi</div>
+                            <div style="font-weight:700;color:var(--accent)">5 Day 4 Night</div>
+                        </div>
+                        <div style="background:#fff;padding:12px;border-radius:10px;border:1px solid rgba(3,37,83,.04);min-width:180px">
+                            <div style="font-size:12px;color:#6b7280">Mulai dari</div>
+                            <div style="font-weight:700;color:var(--accent)">Rp 5.011.000</div>
+                        </div>
+                        <div style="background:#fff;padding:12px;border-radius:10px;border:1px solid rgba(3,37,83,.04);min-width:180px">
+                            <div style="font-size:12px;color:#6b7280">Layanan</div>
+                            <div style="font-weight:700;color:var(--accent)">Guide berpengalaman</div>
+                            <div style="font-weight:700;color:var(--accent)">Transportasi nyaman</div>
+                            <div style="font-weight:700;color:var(--accent)">Akomodasi bintang 4-5</div>
+                            <div style="font-weight:700;color:var(--accent)">Makanan lokal & internasional</div>
+                            <div style="font-weight:700;color:var(--accent)">Aktivitas eksklusif</div>
+                            <div style="font-weight:700;color:var(--accent)">Wheel chair friendly</div>
+                            <div style="font-weight:700;color:var(--accent)">Ticket masuk objek wisata</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="promo-card" aria-labelledby="promo-title">
+                <div class="small" id="promo-title">Paket Pilihan Bulan Ini</div>
+                <div class="package-thumb" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=60')"></div>
+                <div style="font-weight:700;font-size:18px;color:var(--accent)">Bali Escape — 5 Hari Eksklusif</div>
+                <div style="color:#536071;margin-top:8px">Menginap di resort bintang 4, tur budaya, dan sunset cruise privat.</div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
+                    <div style="font-weight:700;color:var(--accent)">Rp 5.011.000</div>
+                    <a class="btn-primary" href="#contact" style="padding:8px 12px;border-radius:8px">Pesan</a>
+                </div>
+            </aside>
+        </section>
+
+        <section id="destinations" class="section" aria-labelledby="dest-title">
+            <h2 id="dest-title">Destinasi Unggulan</h2>
+            <p class="lead">Destinasi yang dikurasi untuk pengalaman lokal otentik dan kenyamanan maksimal.</p>
+
+            <div class="grid">
+                <div class="card" style="padding:0;overflow:hidden;border-radius:12px"></div>
+                    <div style="height:180px;background-image:url('https://images.unsplash.com/photo-1508610048659-a06f0f57d1e3?auto=format&fit=crop&w=1200&q=60');background-size:cover;background-position:center"></div>
+                    <div style="padding:14px">
+                        <div style="font-weight:700;color:var(--accent)">Yogyakarta & Borobudur</div>
+                        <div style="color:#6b7280;margin-top:8px">Wisata budaya, candi, dan pengalaman kuliner tradisional.</div>
+                    </div>
+                </div>
+
+                <div class="card" style="padding:0;overflow:hidden;border-radius:12px"></div>
+                    <div style="height:180px;background-image:url('https://kitacerdas.com/wp-content/uploads/2015/04/Borobudur-Nothwest-view.jpg');background-size:cover;background-position:center"></div>
+                    <div style="padding:14px"></div>
+                        <div style="font-weight:700;color:var(--accent)">Komodo Luxury Cruise</div>
+                        <div style="color:#6b7280;margin-top:8px">Snorkeling, trekking Rinca, dan sunset di kapal mewah.</div>
+                    </div>
+                </div>
+
+                <div class="card" style="padding:0;overflow:hidden;border-radius:12px"></div>
+                    <div style="height:180px;background-image:url('https://www.komodoluxury.com/wp-content/uploads/2024/06/Lamborajo-III.webp');background-size:cover;background-position:center"></div>
+                    <div style="padding:14px">
+                        <div style="font-weight:700;color:var(--accent)">Bali Private Villas</div>
+                        <div style="color:#6b7280;margin-top:8px">Villa privat, spa, dan layanan butler.</div>
+                    </div>
+                </div>
+
+                <div class="card" style="padding:0;overflow:hidden;border-radius:12px"></div>
+                    <div style="height:180px;background-image:url('https://baliluxuryprivatevillas.com/villas-photo/gallery/22_113220919633%2bPool-main-building-view_4231.jpg');background-size:cover;background-position:center"></div>
+                    <div style="padding:14px">
+
+                    </div>
+            </div>
+        </section>
+
+        <section id="packages" class="section" aria-labelledby="packages-title">
+            <h2 id="packages-title">Paket Populer</h2>
+            <p class="lead">Paket dirancang untuk kenyamanan dan fleksibilitas — cocok untuk keluarga, pasangan, dan solo traveler.</p>
+
+            <div class="grid">
+                <article class="tour"></article>
+                    <div class="img" style="background-image:url('https://www.equatorial.by/sites/default/files/shanghai-tower_02_1.jpg')"></div>
+                    <h3>City Highlights — 3 Hari</h3>
+                    <p>Tur singkat ke ikonik kota, transportasi, dan guide lokal berbahasa Indonesia & Inggris.</p>
+                    <div class="meta"><span>Mulai Rp 2.950.000</span><span>Durasi 3 Hari</span></div>
+                </article>
+
+                <article class="tour"></article>
+                    <div class="img" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=60')"></div>
+                    <h3>Adventure Trek — 7 Hari</h3>
+                    <p>Pendakian ringan, homestay, dan pengalaman alam terpandu.</p>
+                    <div class="meta"><span>Mulai Rp 4.800.000</span><span>Durasi 7 Hari</span></div>
+                </article>
+
+                <article class="tour"></article>
+                    <div class="img" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=60')"></div>
+                    <h3>Romantic Escape — 5 Hari</h3>
+                    <p>Paket pasangan termasuk dinner romantis, spa, dan villa privat.</p>
+                    <div class="meta"><span>Mulai Rp 6.400.000</span><span>Durasi 5 Hari</span></div>
+                </article>
+
+                <article class="tour"></article>
+                    <div class="img" style="background-image:url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5c3?auto=format&fit=crop&w=1200&q=60')"></div>
+                    <h3>Family Fun — 6 Hari</h3>
+                    <p>Aktivitas ramah keluarga, akomodasi nyaman, dan program anak.</p>
+                    <div class="meta"><span>Mulai Rp 5.700.000</span><span>Durasi 6 Hari</span></div>
+                </article>
+            </div>
+        </section>
+
+        <section id="testimonials" class="section" aria-labelledby="testi-title">
+            <h2 id="testi-title">Apa Kata Klien Kami</h2>
+            <p class="lead">Pengalaman nyata dari tamu yang telah bepergian bersama Daggen tour & Travel.</p>
+
+            <div class="testimonials">
+                <div class="quote">
+                    <div style="font-weight:700;color:var(--accent)">Shareen Tjoea, Surabaya</div>
+                    <div style="color:#6b7280;margin-top:8px">"Perjalanan kami sangat lancar. Guide ramah dan semua akomodasi melebihi ekspektasi."</div>
+                </div>
+
+                <div class="quote">
+                    <div style="font-weight:700;color:var(--accent)">Darren Vallenskie Sharlivt, Jakarta</div>
+                    <div style="color:#6b7280;margin-top:8px">"Paket tour yang sangat seru dan sangat worth it sih menurut aku, dengan harga yang sesuai dengan paket yang di jual."</div>
+                </div>
+
+                <div class="quote">
+                    <div style="font-weight:700;color:var(--accent)">James & Maichel</div>
+                    <div style="color:#6b7280;margin-top:8px">"Layanan personal membuat ulang tahun pernikahan kami menjadi momen tak terlupakan."</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="section" aria-labelledby="gallery-title">
+            <h2 id="gallery-title">Galeri Perjalanan</h2>
+            <p class="lead">Sekilas momen dan destinasi yang sering kami layani.</p>
+
+            <div class="gallery"></div>
+                <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=60" alt="Pantai">
+                <img src="https://hariannusantara.com/wp-content/uploads/2019/06/gambar-pemandangan-indonesia9.jpg" alt="Pemandangan">
+                <img src="https://ecs7.tokopedia.net/blog-tokopedia-com/uploads/2020/12/Makanan-Khas-Bali-yang-Bisa-Kamu-Temukan-di-Tokopedia.jpg" alt="Kuliner">
+                <img src="https://img.freepik.com/premium-photo/komodo-dragons-animal-reptile-latin-name-varanus-komodoensis-view-beautiful-komodo-island-background-wallpaper-ai-generated-image_1087980-3222.jpg" alt="Komodo">
+                <img src="https://png.pngtree.com/thumb_back/fw800/background/20230617/pngtree-romantic-sunset-moment-3d-silhouette-of-a-couple-sharing-a-kiss-image_3641386.jpg" alt="Sunset">
+                <img src="http://anekatempatwisata.com/wp-content/uploads/2016/08/Gunung-Bromo-Jawa-Timur.jpg" alt="Gunung">
+            </div>
+        </section>
+
+        <section id="contact" class="section" aria-labelledby="contact-title">
+            <h2 id="contact-title">Hubungi Kami</h2>
+            <p class="lead">PESEN WOIIIIIIIIIIIIIIIIIIIIIIIIIIIIII.</p>
+
+            <div class="contact">
+                <div class="card">
+                    <h3>Informasi Perusahaan</h3>
+                    <p style="margin:6px 0"><strong>Alamat:</strong> Jl.SILI 3 NO.24-25</p>
+                    <p style="margin:6px 0"><strong>Telepon:</strong> +62 813 9996 707</p>
+                    <p style="margin:6px 0"><strong>Email:</strong> Tour@Daggentravel.id</p>
+                    <hr style="border:none;border-top:1px solid rgba(3,37,83,.04);margin:12px 0">
+                    <h4>Jam Layanan</h4>
+                    <p style="margin:6px 0">Senin - Sabtu: 09:00 - 19:00<br>Minggu: 10:00 - 16:00</p>
+                </div>
+
+                <div class="card">
+                    <h3>Form Permintaan</h3>
+                    <form id="inquiryForm" onsubmit="event.preventDefault(); handleSubmit();">
+                        <label for="fullname">Nama Lengkap</label>
+                        <input id="fullname" name="fullname" type="text" placeholder="Nama Anda" required>
+
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" placeholder="email@contoh.com" required>
+
+                        <label for="package">Paket/Minat</label>
+                        <select id="package" name="package" required>
+                            <option value="">Pilih paket</option>
+                            <option>Bali Escape — 5 Hari</option>
+                            <option>City Highlights — 3 Hari</option>
+                            <option>Adventure Trek — 7 Hari</option>
+                            <option>Custom Tour</option>
+                        </select>
+
+                        <label for="notes">Catatan / Pertanyaan</label>
+                        <textarea id="notes" name="notes" rows="4" placeholder="Tulis pertanyaan atau permintaan khusus..."></textarea>
+
+                        <button type="submit">Kirim Permintaan</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container">
+        <div class="footer-row">
+            <div>© <stron> Daggen tour & Travel</strong> — Semua hak dilindungi.</div>
+            <div style="opacity:.9;color:var(--muted)">Dirancang dengan rasa; paket eksklusif & layanan personal.</div>
+        </div>
+    </footer>
+
+    <script>
+        function handleSubmit(){
+            const name = document.getElementById('fullname').value || 'Pengguna';
+            alert('Terima kasih, ' + name + '. Tim Budi Agung & Travel akan menghubungi Anda segera.');
+            document.getElementById('inquiryForm').reset();
+        }
+    </script>
+</body>
+</html>
